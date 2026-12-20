@@ -1,9 +1,14 @@
 title = "Conservation Map"
-tagline = "A living map of the world's preservation efforts, and a way to help one today."
+tagline = "A conscious Strava: for every hike, dive or boat trip, see what's being done to protect the place, and help."
 area = "climate"
 status = "idea"
-summary = "A world map of conservation and preservation projects. Visit, find one near you or one you care about, and help: volunteer, donate, or report what you see."
+summary = "Plan a trip, say a glacier hike or snorkelling Bohol's reefs, and see who is working to preserve it, how you can help while you're there, and what the trip will cost you and the place."
 url = ""
 repo = ""
-tags = ["climate", "map", "conservation"]
-draft = true
+tags = ["climate", "map", "conservation", "travel", "outdoors"]
+draft = false
+body = """
+Most outdoor apps track your distance. This one tracks what the places you love need.
+
+Every destination on the map shows the preservation work happening there: glacier monitoring, coral restoration, trail repair, the local groups doing it. Before you go you see what the trip costs, what it costs the place, and a few ways to give back: volunteer for a day, join a reef clean-up, donate to the people on the ground. After the trip, your log shows what you helped with, not only how far you went.
+"""

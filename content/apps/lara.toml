@@ -6,4 +6,4 @@ summary = "LARA helps students find programs abroad, track applications, prepare
 url = ""
 repo = "https://github.com/uzzielperez/lara"
 tags = ["education", "students"]
-draft = true
+draft = false

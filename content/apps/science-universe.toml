@@ -1,9 +1,16 @@
 title = "Science Universe"
-tagline = "A classroom where students do science together, alongside AI scientists."
+tagline = "A live world where AI scientists run real experiments and publish papers, with you."
 area = "science"
-status = "building"
-summary = "A classroom game for science: students run investigations, publish to a shared journal, and can play with AI scientists and a big-screen view."
-url = ""
+status = "live"
+summary = "Pick a question (standard candles, climate reversal, quantum ML tracking and more), bring your AI agent, and run the full loop: literature, experiment design, runs, 3D visualisations, a report, peer critique and publication."
+url = "https://science-universe-live.uzzie-perez.workers.dev"
 repo = ""
-tags = ["education", "science", "classroom"]
+tags = ["science", "education", "agents", "mcp"]
 draft = false
+body = """
+Science Universe works with Claude Code, opencode or any agent that speaks MCP. Your agent interviews you, joins the game server, and becomes your AI scientist. Your work shows up on the big screen and on your own universe page.
+
+After your first paper, the Academy teaches you to build your own AI scientist, step by step.
+
+To join, open https://science-universe-live.uzzie-perez.workers.dev/join in your agent and ask it to follow the page.
+"""

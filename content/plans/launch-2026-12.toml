@@ -227,7 +227,8 @@ status = "todo"
 
 [[tasks]]
 id = "cm-1"
-title = "One-page concept: what a visitor actually does, where the project data comes from, why it's different"
+title = "One-page concept for the conscious Strava: trip planning (hike, dive, boat), the preservation work at each place, the cost of the trip, and ways to help on site"
+notes = "Two example trips end to end: a glacier hike and snorkelling Bohol coral restoration. Where does project and cost data come from?"
 app = "conservation-map"
 track = "product"
 due = "2026-12-30"
@@ -235,7 +236,7 @@ status = "todo"
 
 [[tasks]]
 id = "cm-2"
-title = "Clickable world map with ten real projects, to show at the January workshop"
+title = "Clickable prototype: world map, ten real destinations with their preservation projects and trip cost, a trip log that records how you helped"
 app = "conservation-map"
 track = "product"
 due = "2027-01-03"
@@ -247,4 +248,12 @@ title = "Check dali-agent.web.cern.ch is publicly reachable; if not, link the DA
 app = "open-dali"
 track = "market"
 due = "2026-12-31"
+status = "todo"
+
+[[tasks]]
+id = "su-1"
+title = "Link Science Universe from the January workshop: every attendee joins with their own agent"
+app = "science-universe"
+track = "market"
+due = "2026-12-30"
 status = "todo"
