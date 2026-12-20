@@ -9,7 +9,7 @@ title = "Add Cloudflare secrets and put the Estel site live"
 app = "estel"
 track = "ops"
 due = "2026-12-21"
-status = "todo"
+status = "done"
 notes = "CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID in repo secrets"
 
 [[tasks]]
@@ -228,11 +228,11 @@ status = "todo"
 [[tasks]]
 id = "cm-1"
 title = "One-page concept for the conscious Strava: trip planning (hike, dive, boat), the preservation work at each place, the cost of the trip, and ways to help on site"
-notes = "Two example trips end to end: a glacier hike and snorkelling Bohol coral restoration. Where does project and cost data come from?"
 app = "conservation-map"
 track = "product"
 due = "2026-12-30"
 status = "todo"
+notes = "Two example trips end to end: a glacier hike and snorkelling Bohol coral restoration. Where does project and cost data come from?"
 
 [[tasks]]
 id = "cm-2"
