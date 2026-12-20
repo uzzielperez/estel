@@ -22,7 +22,7 @@ STATUSES = {
     "talk": ["planned", "confirmed", "done", "cancelled"],
 }
 
-AREAS = ["health", "community", "climate", "local", "learning"]
+AREAS = ["health", "community", "climate", "local", "learning", "science", "sport"]
 
 # Field order used when writing files. Anything else is kept, appended at the end.
 FIELDS = {
@@ -186,4 +186,89 @@ def check(entries: dict[str, list[Entry]] | None = None) -> list[str]:
                         problems.append(f"{where}: links unknown app {a!r}")
             if not e.draft and not e["summary"]:
                 problems.append(f"{where}: published but has no summary")
+    problems += check_plans(app_slugs)
+    return problems
+
+
+# --- plans & tasks -------------------------------------------------------------
+# A plan is content/plans/<slug>.toml with plan fields and [[tasks]] tables.
+# Plans are internal: they are not rendered on the site or in registry.json.
+
+PLANS = CONTENT / "plans"
+TASK_STATUSES = ["todo", "doing", "done", "blocked", "dropped"]
+TRACKS = ["product", "launch", "market", "funding", "ops"]
+
+
+@dataclass
+class Plan:
+    slug: str
+    path: Path
+    data: dict
+
+    @property
+    def tasks(self) -> list[dict]:
+        return self.data.setdefault("tasks", [])
+
+
+def task_due(t: dict) -> dt.date | None:
+    d = t.get("due")
+    if isinstance(d, dt.date):
+        return d
+    try:
+        return dt.date.fromisoformat(d) if d else None
+    except ValueError:
+        return None
+
+
+def load_plans() -> list[Plan]:
+    out = []
+    for p in sorted(PLANS.glob("*.toml")):
+        with p.open("rb") as f:
+            out.append(Plan(p.stem, p, tomllib.load(f)))
+    return out
+
+
+def save_plan(plan: Plan) -> None:
+    head = {k: v for k, v in plan.data.items() if k != "tasks"}
+    order = ["title", "start", "end", "goal"] + [k for k in head if k not in ("title", "start", "end", "goal")]
+    lines = [f"{k} = {_fmt(head[k])}" for k in order if k in head]
+    for t in plan.tasks:
+        lines.append("\n[[tasks]]")
+        keys = ["id", "title", "app", "track", "due", "status", "owner", "notes"]
+        keys += [k for k in t if k not in keys]
+        lines += [f"{k} = {_fmt(t[k])}" for k in keys if k in t and t[k] not in ("", None)]
+    plan.path.write_text("\n".join(lines) + "\n")
+
+
+def find_task(ref: str) -> tuple[Plan, dict]:
+    if "/" not in ref:
+        raise SystemExit("use plan/task-id, e.g. launch-2026-12/rs-1")
+    pslug, tid = ref.split("/", 1)
+    for p in load_plans():
+        if p.slug == pslug:
+            for t in p.tasks:
+                if str(t.get("id")) == tid:
+                    return p, t
+            raise SystemExit(f"no task {tid!r} in plan {pslug!r}")
+    raise SystemExit(f"no plan called {pslug!r}")
+
+
+def check_plans(app_slugs: set[str]) -> list[str]:
+    problems = []
+    for p in load_plans():
+        where = p.path.relative_to(ROOT)
+        seen = set()
+        for t in p.tasks:
+            tid = t.get("id", "?")
+            if tid in seen:
+                problems.append(f"{where}: duplicate task id {tid!r}")
+            seen.add(tid)
+            if t.get("status", "todo") not in TASK_STATUSES:
+                problems.append(f"{where} {tid}: status {t.get('status')!r} not in {TASK_STATUSES}")
+            if t.get("track") and t["track"] not in TRACKS:
+                problems.append(f"{where} {tid}: track {t['track']!r} not in {TRACKS}")
+            if t.get("app") and t["app"] not in app_slugs and t["app"] != "estel":
+                problems.append(f"{where} {tid}: unknown app {t['app']!r}")
+            if t.get("due") and task_due(t) is None:
+                problems.append(f"{where} {tid}: due {t['due']!r} is not YYYY-MM-DD")
     return problems

@@ -1,0 +1,12 @@
+title = "PitchSense"
+tagline = "Football training with a skill tree, drills and a feelings log."
+area = "sport"
+status = "building"
+summary = "A football training app: skill tree, technique library, rondos and small-sided games, cross-training, and a log of how each session felt."
+url = "https://pitchsense-waitlist.surge.sh"
+repo = ""
+tags = ["football", "training"]
+draft = false
+body = """
+PitchSense is RollSense's sibling for football. We're rebuilding it for the App Store, and you can help fund that.
+"""

@@ -1,0 +1,250 @@
+title = "Two-week launch: RollSense and LARA live, PitchSense funded"
+start = "2026-12-21"
+end = "2027-01-03"
+goal = "Real people using RollSense and LARA by 3 Jan; PitchSense funding page live; Estel site up and tracking all of it."
+
+[[tasks]]
+id = "es-1"
+title = "Add Cloudflare secrets and put the Estel site live"
+app = "estel"
+track = "ops"
+due = "2026-12-21"
+status = "todo"
+notes = "CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID in repo secrets"
+
+[[tasks]]
+id = "es-2"
+title = "Write one line per app: who it's for, the job it does, the one number that shows it works"
+app = "estel"
+track = "market"
+due = "2026-12-22"
+status = "todo"
+
+[[tasks]]
+id = "es-3"
+title = "Turn on Cloudflare Web Analytics for every site; tag all links from Estel with ?ref=estel"
+app = "estel"
+track = "market"
+due = "2026-12-23"
+status = "todo"
+notes = "One place to see visits -> signups per app"
+
+[[tasks]]
+id = "es-4"
+title = "Monday review: ./estel brief, move tasks, cut what slipped"
+app = "estel"
+track = "ops"
+due = "2026-12-28"
+status = "todo"
+
+[[tasks]]
+id = "es-5"
+title = "Date the first 'Build a microapp in an afternoon' workshop for January, using RollSense as the demo"
+app = "estel"
+track = "market"
+due = "2026-12-30"
+status = "todo"
+notes = "Workshops are the top of the funnel for every app"
+
+[[tasks]]
+id = "es-6"
+title = "Write the launch story (what we shipped in 2 weeks, how) and post it everywhere RollSense and LARA launch"
+app = "estel"
+track = "market"
+due = "2027-01-03"
+status = "todo"
+
+[[tasks]]
+id = "rs-1"
+title = "Commit or discard the 6 uncommitted changes (waitlist, admin, landing); tag a release candidate"
+app = "rollsense"
+track = "product"
+due = "2026-12-21"
+status = "todo"
+
+[[tasks]]
+id = "rs-2"
+title = "Privacy policy and terms: video/photos go to a vision AI provider, say so plainly"
+app = "rollsense"
+track = "ops"
+due = "2026-12-22"
+status = "todo"
+
+[[tasks]]
+id = "rs-3"
+title = "Run the billing health check, then move Stripe from test to live and register the live webhook"
+app = "rollsense"
+track = "product"
+due = "2026-12-23"
+status = "todo"
+notes = "scripts/test-billing-api.sh, cloudflare/BILLING.md"
+
+[[tasks]]
+id = "rs-4"
+title = "Phone pass: install as an app on iPhone and Android, fix the five worst issues"
+app = "rollsense"
+track = "product"
+due = "2026-12-23"
+status = "todo"
+
+[[tasks]]
+id = "rs-5"
+title = "Five people from the gym use it through the holidays; collect what confused them"
+app = "rollsense"
+track = "launch"
+due = "2026-12-27"
+status = "todo"
+
+[[tasks]]
+id = "rs-6"
+title = "Fix the top feedback; decide whether to stay on surge.sh or move to Cloudflare with a real domain"
+app = "rollsense"
+track = "product"
+due = "2026-12-30"
+status = "todo"
+
+[[tasks]]
+id = "rs-7"
+title = "Record three 20-second clips (skill tree, drill timer, AI feedback)"
+app = "rollsense"
+track = "market"
+due = "2026-12-31"
+status = "todo"
+
+[[tasks]]
+id = "rs-8"
+title = "Open it up: email the waitlist, post to gyms and BJJ communities"
+app = "rollsense"
+track = "launch"
+due = "2027-01-02"
+status = "todo"
+
+[[tasks]]
+id = "la-1"
+title = "Agree with the client what 'launched' means, who owns the brand and data, and whether Estel can list LARA"
+app = "lara"
+track = "ops"
+due = "2026-12-21"
+status = "todo"
+
+[[tasks]]
+id = "la-2"
+title = "Work through tasks/REAL_USER_DEPLOY.md: production Neon DB, baseline migrations, Netlify env vars"
+app = "lara"
+track = "product"
+due = "2026-12-22"
+status = "todo"
+
+[[tasks]]
+id = "la-3"
+title = "Turn on Neon backups and error alerts before any real student data goes in"
+app = "lara"
+track = "ops"
+due = "2026-12-23"
+status = "todo"
+
+[[tasks]]
+id = "la-4"
+title = "Finish Sprint 1 (personalisation and AI core, ~95% done)"
+app = "lara"
+track = "product"
+due = "2026-12-24"
+status = "todo"
+
+[[tasks]]
+id = "la-5"
+title = "Payments: switch the paywalls on with Stripe live, or make them free for launch, and say which"
+app = "lara"
+track = "product"
+due = "2026-12-28"
+status = "todo"
+
+[[tasks]]
+id = "la-6"
+title = "Onboard the first ten real students with the client watching; fix what breaks"
+app = "lara"
+track = "launch"
+due = "2026-12-31"
+status = "todo"
+
+[[tasks]]
+id = "la-7"
+title = "Launch post in the client's student communities"
+app = "lara"
+track = "market"
+due = "2027-01-02"
+status = "todo"
+
+[[tasks]]
+id = "ps-1"
+title = "Give PitchSense its own repo (the folder still pushes to the RollSense repo)"
+app = "pitchsense"
+track = "product"
+due = "2026-12-21"
+status = "todo"
+
+[[tasks]]
+id = "ps-2"
+title = "Decide the App Store route: wrap the web app with Capacitor, or rewrite in React Native"
+app = "pitchsense"
+track = "product"
+due = "2026-12-28"
+status = "todo"
+notes = "Apple rejects apps that are just a website; plan native features: camera capture, offline drills, reminders"
+
+[[tasks]]
+id = "ps-3"
+title = "Pull the code RollSense and PitchSense share into one kit (first real piece of Amantir)"
+app = "pitchsense"
+track = "product"
+due = "2026-12-29"
+status = "todo"
+
+[[tasks]]
+id = "ps-4"
+title = "Pick one funding platform and write the budget: Apple developer fee, design, coaching content, hosting"
+app = "pitchsense"
+track = "funding"
+due = "2026-12-30"
+status = "todo"
+notes = "Small, specific goal first; stretch goals after"
+
+[[tasks]]
+id = "ps-5"
+title = "Find three coaches or clubs as design partners; their quotes go on the funding page"
+app = "pitchsense"
+track = "market"
+due = "2027-01-02"
+status = "todo"
+
+[[tasks]]
+id = "ps-6"
+title = "Launch the funding page and point the PitchSense waitlist at it"
+app = "pitchsense"
+track = "funding"
+due = "2027-01-03"
+status = "todo"
+
+[[tasks]]
+id = "cm-1"
+title = "One-page concept: what a visitor actually does, where the project data comes from, why it's different"
+app = "conservation-map"
+track = "product"
+due = "2026-12-30"
+status = "todo"
+
+[[tasks]]
+id = "cm-2"
+title = "Clickable world map with ten real projects, to show at the January workshop"
+app = "conservation-map"
+track = "product"
+due = "2027-01-03"
+status = "todo"
+
+[[tasks]]
+id = "sd-1"
+title = "Check dali-agent.web.cern.ch is publicly reachable; if not, link the DALI-society repo instead"
+app = "open-dali"
+track = "market"
+due = "2026-12-31"
+status = "todo"

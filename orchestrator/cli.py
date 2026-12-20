@@ -8,7 +8,10 @@ import socketserver
 import sys
 
 from . import agent, build as builder
-from .content import KINDS, STATUSES, ROOT, check, coerce, create, find, load, load_all, save
+import datetime as dt
+
+from .content import (KINDS, ROOT, TASK_STATUSES, check, coerce, create, find, find_task, load,
+                      load_all, load_plans, save, save_plan, task_due)
 
 
 def cmd_status(a):
@@ -82,6 +85,42 @@ def cmd_serve(a):
             pass
 
 
+def cmd_tasks(a):
+    today = dt.date.today()
+    for p in load_plans():
+        if a.plan and p.slug != a.plan:
+            continue
+        tasks = [t for t in p.tasks if (a.all or t.get("status", "todo") not in ("done", "dropped"))
+                 and (not a.app or t.get("app") == a.app) and (not a.track or t.get("track") == a.track)]
+        tasks.sort(key=lambda t: task_due(t) or dt.date.max)
+        print(f"\n{p.data.get('title', p.slug)}  [{p.slug}]  {p.data.get('start', '')} → {p.data.get('end', '')}")
+        done = sum(t.get("status") == "done" for t in p.tasks)
+        print(f"  {done}/{len(p.tasks)} done")
+        for t in tasks:
+            due = task_due(t)
+            flag = " OVERDUE" if due and due < today and t.get("status") != "done" else ""
+            print(f"  {p.slug}/{t['id']:<8} {t.get('status', 'todo'):<8} {str(due or ''):<11} "
+                  f"{t.get('app', ''):<14} {t.get('track', ''):<8} {t['title']}{flag}")
+
+
+def cmd_task(a):
+    plan, t = find_task(a.ref)
+    for pair in a.pairs:
+        if "=" not in pair:
+            raise SystemExit(f"expected key=value, got {pair!r}")
+        k, v = pair.split("=", 1)
+        t[k] = v
+    if t.get("status", "todo") not in TASK_STATUSES:
+        raise SystemExit(f"status must be one of {TASK_STATUSES}")
+    save_plan(plan)
+    print(f"{a.ref}: {t.get('status', 'todo')} — {t['title']}")
+
+
+def cmd_done(a):
+    a.pairs = ["status=done"]
+    cmd_task(a)
+
+
 def cmd_brief(a):
     print(agent.brief(a.days))
 
@@ -108,7 +147,7 @@ def main(argv=None):
     s.add_argument("--date", help="YYYY-MM-DD")
     s.add_argument("--location")
     s.add_argument("--event", help="talks: the conference or meetup")
-    s.add_argument("--area", choices=["health", "community", "climate", "local", "learning"])
+    s.add_argument("--area", choices=["health", "community", "climate", "local", "learning", "science", "sport"])
     s.add_argument("--tagline")
     s.set_defaults(fn=cmd_new)
 
@@ -129,6 +168,20 @@ def main(argv=None):
     s.add_argument("--port", type=int, default=8787)
     s.add_argument("--no-drafts", action="store_true")
     s.set_defaults(fn=cmd_serve)
+
+    s = sub.add_parser("tasks", help="open tasks across plans (internal, never published)")
+    s.add_argument("--plan"); s.add_argument("--app"); s.add_argument("--track")
+    s.add_argument("--all", action="store_true", help="include done/dropped")
+    s.set_defaults(fn=cmd_tasks)
+
+    s = sub.add_parser("task", help="update a task: estel task launch-2026-12/rs-1 status=doing owner=me")
+    s.add_argument("ref", help="plan/task-id")
+    s.add_argument("pairs", nargs="+", metavar="key=value")
+    s.set_defaults(fn=cmd_task)
+
+    s = sub.add_parser("done", help="mark a task done: estel done launch-2026-12/rs-1")
+    s.add_argument("ref")
+    s.set_defaults(fn=cmd_done)
 
     s = sub.add_parser("brief", help="Markdown state of the lab, for any agent to read")
     s.add_argument("--days", type=int, default=90)

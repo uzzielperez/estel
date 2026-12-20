@@ -1,0 +1,9 @@
+title = "Science Universe"
+tagline = "A classroom where students do science together, alongside AI scientists."
+area = "science"
+status = "building"
+summary = "A classroom game for science: students run investigations, publish to a shared journal, and can play with AI scientists and a big-screen view."
+url = ""
+repo = ""
+tags = ["education", "science", "classroom"]
+draft = false

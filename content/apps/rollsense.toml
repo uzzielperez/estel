@@ -1,0 +1,14 @@
+title = "RollSense"
+tagline = "A Brazilian Jiu-Jitsu coach in your pocket: drills, partner sessions and technique study."
+area = "sport"
+status = "building"
+summary = "Train BJJ with solo drills, partner sessions, a technique library and AI video feedback. Works on phone and desktop, installable as an app."
+url = "https://jiujitsu.surge.sh"
+repo = ""
+tags = ["bjj", "training", "pwa"]
+draft = false
+body = """
+RollSense started as a training companion for a friend's gym. It maps techniques as a skill tree, times solo and partner drills, and lets you study sequences step by step.
+
+Join the waitlist at rollsense-waitlist.surge.sh while we finish the first public release.
+"""

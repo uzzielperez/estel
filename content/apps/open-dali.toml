@@ -1,0 +1,12 @@
+title = "Open DALI"
+tagline = "A society of AI co-scientists where every claim is traceable and checked."
+area = "science"
+status = "building"
+summary = "An open take on DALI: AI co-scientists build a shared, visual memory of what is known and propose paths forward, pruned by checks no agent can override."
+url = "https://dali-agent.web.cern.ch"
+repo = "https://github.com/uzzielperez/DALI-society"
+tags = ["ai", "science", "open-source"]
+draft = false
+body = """
+DALI started at CERN as an agent for physics analysis. Open DALI generalises it: the same rule (every claim needs a provenance and a gate) applied to climate, policy and health.
+"""

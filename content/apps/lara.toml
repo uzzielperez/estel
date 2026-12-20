@@ -1,0 +1,9 @@
+title = "LARA"
+tagline = "A study-abroad assistant: programs, applications, visas and arrival, in one place."
+area = "learning"
+status = "building"
+summary = "LARA helps students find programs abroad, track applications, prepare visas and settle in."
+url = ""
+repo = "https://github.com/uzzielperez/lara"
+tags = ["education", "students"]
+draft = true

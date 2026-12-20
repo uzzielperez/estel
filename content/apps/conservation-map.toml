@@ -1,0 +1,9 @@
+title = "Conservation Map"
+tagline = "A living map of the world's preservation efforts, and a way to help one today."
+area = "climate"
+status = "idea"
+summary = "A world map of conservation and preservation projects. Visit, find one near you or one you care about, and help: volunteer, donate, or report what you see."
+url = ""
+repo = ""
+tags = ["climate", "map", "conservation"]
+draft = true

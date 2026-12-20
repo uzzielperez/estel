@@ -21,8 +21,11 @@ Each entry is one TOML file. The filename is the slug; refer to entries as `kind
 | talk | `content/talks/` | planned, confirmed, done, cancelled |
 
 - `draft = true` keeps an entry off the public site (it still shows in `./estel serve`).
-- App `area` is one of health, community, climate, local, learning.
+- App `area` is one of health, community, climate, local, learning, science, sport.
 - Dates are `YYYY-MM-DD`. Workshops and talks link apps by slug in `apps = [...]`.
+- Plans live in `content/plans/<slug>.toml` as `[[tasks]]` (id, title, app, track, due, status,
+  owner, notes). Tracks: product, launch, market, funding, ops. Plans are never rendered on the
+  site, but this repo is public: keep client names, prices and secrets out of them.
 - Long text goes in `body` (blank line = new paragraph). Site copy is in `content/site.toml`.
 
 ## Commands
@@ -33,6 +36,9 @@ Each entry is one TOML file. The filename is the slug; refer to entries as `kind
 ./estel new workshop "Title" --date 2027-02-14 --location "Geneva"
 ./estel new talk "Title" --event "PyCon" --date 2027-04-02
 ./estel set talk/<slug> status=done slides=https://... video=https://...
+./estel tasks [--app rollsense] [--track market] [--all]
+./estel task launch-2026-12/rs-3 status=doing owner=uzziel
+./estel done launch-2026-12/rs-3
 ./estel build [--drafts]      # dist/
 ./estel serve                 # http://127.0.0.1:8787, drafts shown
 ./estel ask "plan next quarter's workshops"   # optional, needs `pip install anthropic`

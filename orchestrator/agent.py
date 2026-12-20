@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import datetime as dt
 
-from .content import STATUSES, check, load_all, load_site
+from .content import STATUSES, check, load_all, load_plans, load_site, task_due
 
 MODEL = "claude-opus-5-5"
 
@@ -46,6 +46,24 @@ def brief(horizon_days: int = 90) -> str:
         out += [f"- {e.kind}: {e['title']} `{e.ref}`" for e in undated]
     out.append("")
 
+    week = today + dt.timedelta(days=7)
+    for p in load_plans():
+        open_ = [t for t in p.tasks if t.get("status", "todo") not in ("done", "dropped")]
+        done = len(p.tasks) - len(open_) - sum(t.get("status") == "dropped" for t in p.tasks)
+        out.append(f"## Plan: {p.data.get('title', p.slug)} ({done}/{len(p.tasks)} done, ends {p.data.get('end', '?')})")
+        if p.data.get("goal"):
+            out.append(f"Goal: {p.data['goal']}")
+        late = [t for t in open_ if task_due(t) and task_due(t) < today]
+        soon = [t for t in open_ if task_due(t) and today <= task_due(t) <= week]
+        doing = [t for t in open_ if t.get("status") == "doing"]
+        blocked = [t for t in open_ if t.get("status") == "blocked"]
+        for label, ts in (("Overdue", late), ("Due this week", soon), ("In progress", doing), ("Blocked", blocked)):
+            if ts:
+                out.append(f"**{label}**")
+                out += [f"- `{p.slug}/{t['id']}` {t.get('due', '')} [{t.get('app', '')}] {t['title']}"
+                        for t in sorted(ts, key=lambda t: task_due(t) or dt.date.max)]
+        out.append("")
+
     todo = []
     for e in events:
         if e.date and e["status"] == "confirmed" and 0 <= (e.date - today).days <= 21:
@@ -65,7 +83,7 @@ def brief(horizon_days: int = 90) -> str:
     out += [f"- {t}" for t in todo] or ["- nothing"]
     out.append("")
     out.append("## How to act")
-    out.append("Use `./estel new|set|check|build` (see AGENTS.md). Edit content/*.toml directly "
+    out.append("Use `./estel new|set|tasks|task|done|check|build` (see AGENTS.md). Edit content/*.toml directly "
                "for long text (`body`). Run `./estel check` before committing.")
     return "\n".join(out)
 

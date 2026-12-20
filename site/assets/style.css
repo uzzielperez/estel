@@ -40,6 +40,7 @@ section { padding: 3.5rem 0; border-top: 1px solid var(--line); }
         background: var(--paper-2); color: var(--c, var(--ink-2)); }
 .area-health { --c: var(--coral); } .area-community { --c: var(--sun); } .area-climate { --c: var(--green); }
 .area-local { --c: var(--sky); } .area-learning { --c: var(--plum); }
+.area-science { --c: var(--sky); } .area-sport { --c: var(--coral); }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
 .card { position: relative; display: block; text-decoration: none; padding: 1.25rem 1.25rem 1.1rem; border-radius: 14px;

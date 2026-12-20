@@ -15,6 +15,7 @@ DIST = ROOT / "dist"
 AREA_LABEL = {
     "health": "Health", "community": "Community", "climate": "Climate",
     "local": "Local", "learning": "Learning",
+    "science": "Science", "sport": "Sport",
 }
 
 
