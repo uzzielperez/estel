@@ -1,0 +1,27 @@
+# Site-wide copy. Edit freely; run ./estel serve to preview.
+name = "Estel Labs"
+tagline = "small tools for health, community and a cooler planet"
+description = "Estel Labs builds microapps that help people look after their health, their neighbours and their climate, and teaches others to build them too."
+contact = ""   # e.g. hello@yourdomain — shown on the site when set
+
+eyebrow = "Estel Labs"
+headline = "Small tools for health, community and a cooler planet."
+lede = "We build microapps: focused, fast, built for one real need in one real place. Then we run workshops so more people can build their own."
+
+apps_intro = "Each one does one job well. Some are live, some are still on the workbench."
+events_intro = "Hands-on sessions and talks on building useful things quickly, with code, data and AI."
+
+[parent]
+name = "ChamiNxt"
+url = ""
+line = "ChamiNxt finds technical people by the problems they solve, not the CVs they write. Companies co-create real challenges with us and meet the people who crack them."
+
+[amantir]
+name = "Amantir"
+lede = "Amantir is the toolkit under every Estel app. It's how we go from an idea on Monday to something a community uses on Friday."
+note = "A powerful tool, made with care. Use it to grow things."
+pillars = [
+  { name = "One kit.", text = "Shared data model, design kit and deploy path, so each new microapp starts at 80%." },
+  { name = "Agents in the loop.", text = "An orchestrator keeps track of every app, workshop and talk, and any AI agent can drive it." },
+  { name = "Built to hand over.", text = "Every app is simple enough for a local group to run and change themselves." },
+]
