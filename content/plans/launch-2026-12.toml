@@ -181,7 +181,7 @@ title = "Give PitchSense its own repo (the folder still pushes to the RollSense 
 app = "pitchsense"
 track = "product"
 due = "2026-12-21"
-status = "todo"
+status = "done"
 
 [[tasks]]
 id = "ps-2"
